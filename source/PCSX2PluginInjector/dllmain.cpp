@@ -270,11 +270,8 @@ void UnthrottleWatcher(std::future<void> futureObj, uint8_t* addr)
         __try
         {
             spd::log()->info("Starting thread UnthrottleWatcher");
-            while (futureObj.wait_for(std::chrono::milliseconds(1)) == std::future_status::timeout)
-            {
+            while (futureObj.wait_for(std::chrono::milliseconds(10)) == std::future_status::timeout)
                 SetIsThrottlerTempDisabled(*addr != 0);
-                std::this_thread::sleep_for(std::chrono::milliseconds(500));
-            }
             SetIsThrottlerTempDisabled(false);
             spd::log()->info("Ending thread UnthrottleWatcher");
         } __except ((GetExceptionCode() == EXCEPTION_ACCESS_VIOLATION) ? EXCEPTION_EXECUTE_HANDLER : EXCEPTION_CONTINUE_SEARCH)
